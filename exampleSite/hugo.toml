@@ -1,7 +1,7 @@
 # Base URL used when generating links to your pages
 baseURL = "https://blog.cklau.cc"
 
-theme = 'cklau-hugo-theme'
+theme = 'hugo-herbarium'
 
 title = "Hugo-Herbarium"
 copyright = "Copyright © 2026, Junjie LIU."

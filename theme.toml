@@ -1,6 +1,6 @@
 name = "Herbarium"
 license = "MIT"
-licenselink = "https://github.com/cklau/cklau-hugo-theme/blob/main/LICENSE"
+licenselink = "https://github.com/TerenceLiu98/hugo-herbarium/blob/master/LICENSE"
 description = "An archival editorial Hugo theme pairing classical serif typography, technical monospace metadata, olive green accents, a broadsheet landing page, and a live vernier reading ruler."
 homepage = "https://blog.cklau.cc"
 tags = ["blog", "editorial", "academic", "minimal", "responsive", "reading", "dark mode", "sidenotes", "clean", "typography"]

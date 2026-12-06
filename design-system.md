@@ -1,4 +1,4 @@
-# Herbarium (`cklau-hugo-theme`) — Design System & Interaction Specification
+# Herbarium — Design System & Interaction Specification
 
 > Inspired by [Making Software](https://www.makingsoftware.com/chapters/neural-nets-and-transformers) — **"Technical Manual × Classical Editorial"** aesthetic adapted for a bilingual (Chinese/English) academic & engineering Hugo blog.
 

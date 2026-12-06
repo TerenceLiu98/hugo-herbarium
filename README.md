@@ -1,4 +1,4 @@
-# Herbarium (`cklau-hugo-theme`)
+# Herbarium
 
 An archival editorial Hugo theme pairing classical serif typography, technical monospace metadata, olive green accents, a broadsheet landing page, a 3-column reading shell, and a live vernier caliper reading ruler. See [design-system.md](./design-system.md) for the full visual and interaction specification.
 
