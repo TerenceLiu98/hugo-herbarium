@@ -5,7 +5,16 @@
   </header>
 
   {{ if .Data.Singular }}
-  <p class="list-filter"><a href="{{ "blog" | relURL }}">Remove filter</a></p>
+  {{- $removeURL := .Site.Home.RelPermalink -}}
+  {{- $sections := .Site.Params.mainSections | default (slice "post" "posts" "blog") -}}
+  {{- range $sections -}}
+    {{- if eq $removeURL $.Site.Home.RelPermalink -}}
+      {{- with $.Site.GetPage (printf "/%s" .) -}}
+        {{- $removeURL = .RelPermalink -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  <p class="list-filter"><a href="{{ $removeURL }}">Remove filter</a></p>
   {{ end }}
 
   <ul class="post-list">
