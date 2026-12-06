@@ -20,25 +20,18 @@
 
   <header class="post-header">
     <p class="post-meta">
-      <span>{{ .WordCount }} WORDS</span>
-      <span class="post-meta__sep" aria-hidden="true">·</span>
       <time datetime="{{ $isoPublished }}" itemprop="datePublished" pubdate>
         {{ .Date.Format $dateFormat }}
       </time>
-      {{ if .Lastmod.After .Date }}
       <span class="post-meta__sep" aria-hidden="true">·</span>
-      <time datetime="{{ $isoModified }}" itemprop="dateModified">
-        Updated {{ .Lastmod.Format $dateFormat }}
-      </time>
-      {{ else }}
-      <meta itemprop="dateModified" content="{{ $isoModified }}" />
-      {{ end }}
+      <span>{{ .WordCount }} words</span>
       {{ with .Site.Params.author }}
       <span class="post-meta__sep" aria-hidden="true">·</span>
       <span itemprop="author" itemscope itemtype="https://schema.org/Person">
         <span itemprop="name">{{ . }}</span>
       </span>
       {{ end }}
+      <meta itemprop="dateModified" content="{{ $isoModified }}" />
     </p>
 
     <h1 class="post-title" itemprop="headline">{{ .Title }}</h1>
@@ -68,14 +61,12 @@
   <nav class="post-pagination" aria-label="Article navigation">
     {{ with .NextInSection }}
     <a class="post-pagination__link" href="{{ .RelPermalink }}">
-      <span class="post-pagination__label">&lt; Previous</span>
-      <span class="post-pagination__title">{{ .Title }}</span>
+      <span class="post-pagination__title"><span class="post-pagination__arrow" aria-hidden="true">&larr;</span> {{ .Title }}</span>
     </a>
     {{ end }}
     {{ with .PrevInSection }}
     <a class="post-pagination__link post-pagination__link--next" href="{{ .RelPermalink }}">
-      <span class="post-pagination__label">Next &gt;</span>
-      <span class="post-pagination__title">{{ .Title }}</span>
+      <span class="post-pagination__title">{{ .Title }} <span class="post-pagination__arrow" aria-hidden="true">&rarr;</span></span>
     </a>
     {{ end }}
   </nav>

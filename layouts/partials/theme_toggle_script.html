@@ -87,14 +87,6 @@
         toggle.setAttribute("title", "Switch to " + next + " mode");
         toggle.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
       });
-
-      document.querySelectorAll("[data-theme-label]").forEach(function (label) {
-        label.textContent = theme === "dark" ? "Dark" : "Light";
-      });
-
-      document.querySelectorAll("[data-font-label]").forEach(function (label) {
-        label.textContent = Math.round(scale * 100) + "%";
-      });
     }
 
     /* Apply before first paint: this script is included in <head>. */

@@ -6,25 +6,13 @@
     </button>
   </div>
 
-  {{- with .Site.Params.author }}
-  <p class="site-sidebar__meta">{{ . }}{{ with $.Site.Params.description }} · {{ . | plainify }}{{ end }}</p>
-  {{- end }}
-
   <nav class="sidebar-section" aria-label="Main navigation">
-    <p class="sidebar-section__label">Navigation</p>
     {{- partial "nav.html" . }}
   </nav>
 
   {{- if and .IsPage (in .TableOfContents "<li>") }}
   <nav class="sidebar-section sidebar-section--toc" aria-label="On this page">
-    <p class="sidebar-section__label">Contents</p>
     <div class="sidebar-toc">{{ .TableOfContents }}</div>
   </nav>
   {{- end }}
-
-  <div class="site-sidebar__footer">
-    <a href="{{ "index.xml" | absLangURL }}" title="RSS feed">RSS</a>
-    <span aria-hidden="true">·</span>
-    <span>{{ now.Format "2006" }}</span>
-  </div>
 </aside>

@@ -2,14 +2,10 @@
 <section class="list-page">
   <header class="list-header">
     <h1 class="list-title">{{ .Title }}</h1>
-    <p class="list-meta">
-      {{ len .Pages }} {{ if eq (len .Pages) 1 }}ENTRY{{ else }}ENTRIES{{ end }}
-      {{- if .Data.Singular }} · FILTERED{{ end }}
-    </p>
   </header>
 
   {{ if .Data.Singular }}
-  <p class="list-filter">Filtering for "{{ .Title }}" · <a href="{{ "blog" | relURL }}">Remove filter</a></p>
+  <p class="list-filter"><a href="{{ "blog" | relURL }}">Remove filter</a></p>
   {{ end }}
 
   <ul class="post-list">
