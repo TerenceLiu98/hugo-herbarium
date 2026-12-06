@@ -31,14 +31,9 @@
 
   <div class="broadsheet-rule" aria-hidden="true"></div>
 
-  <!-- Asymmetric Editorial Broadsheet Grid -->
+  <!-- Asymmetric Editorial Broadsheet Flow (prose wraps around right showcase) -->
   <div class="broadsheet-grid">
-    <!-- Left Column: Editorial Intro / About Prose with Drop Cap -->
-    <article class="broadsheet-intro prose">
-      {{ .Content }}
-    </article>
-
-    <!-- Right Column: Blueprint Directory Frame + Recent Writing Grid -->
+    <!-- Floated Right: Blueprint Directory Frame + Recent Writing Grid -->
     <aside class="broadsheet-showcase">
       <div class="broadsheet-frame">
         <span class="broadsheet-frame__fig" aria-hidden="true">FIG.001</span>
@@ -89,6 +84,11 @@
       </section>
       {{ end }}
     </aside>
+
+    <!-- Editorial Intro / About Prose with Drop Cap (wraps around showcase, then expands full width) -->
+    <article class="broadsheet-intro prose">
+      {{ .Content }}
+    </article>
   </div>
 </div>
 {{ end }}
