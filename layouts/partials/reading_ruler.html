@@ -1,0 +1,10 @@
+<aside class="reading-ruler" aria-hidden="true" data-reading-ruler>
+  <div class="reading-ruler__ticks">
+    {{- range seq 0 99 }}
+    <span class="reading-ruler__tick{{ if eq (mod . 5) 0 }} reading-ruler__tick--major{{ end }}" style="top: {{ . }}%"></span>
+    {{- end }}
+  </div>
+  <div class="reading-ruler__indicator" data-ruler-indicator>
+    <span class="reading-ruler__value" data-ruler-value>0.00</span>
+  </div>
+</aside>

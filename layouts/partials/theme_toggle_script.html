@@ -1,70 +1,153 @@
 <script>
-  (function() {
-    var storageKey = "theme-preference";
+  (function () {
+    "use strict";
+
     var root = document.documentElement;
     var media = window.matchMedia("(prefers-color-scheme: dark)");
+    var THEME_KEY = "theme-preference";
+    var FONT_KEY = "font-scale";
+    var FONT_STEPS = [0.9, 1, 1.1];
 
-    function storedTheme() {
+    function read(key) {
       try {
-        return localStorage.getItem(storageKey);
+        return window.localStorage.getItem(key);
       } catch (error) {
         return null;
       }
     }
 
-    function saveTheme(theme) {
+    function write(key, value) {
       try {
-        localStorage.setItem(storageKey, theme);
+        window.localStorage.setItem(key, value);
       } catch (error) {}
     }
 
     function preferredTheme() {
-      var saved = storedTheme();
+      var saved = read(THEME_KEY);
       if (saved === "light" || saved === "dark") {
         return saved;
       }
       return media.matches ? "dark" : "light";
     }
 
-    function applyTheme(theme) {
-      root.dataset.theme = theme;
-      root.style.colorScheme = theme;
-      var toggle = document.querySelector("[data-theme-toggle]");
-      if (!toggle) {
-        return;
+    function normalizeFont(value) {
+      var parsed = parseFloat(value);
+      if (isNaN(parsed)) {
+        return 1;
       }
-      var nextTheme = theme === "dark" ? "light" : "dark";
-      toggle.setAttribute("aria-label", "Switch to " + nextTheme + " mode");
-      toggle.setAttribute("title", "Switch to " + nextTheme + " mode");
-      toggle.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+      var closest = FONT_STEPS[0];
+      var distance = Math.abs(parsed - closest);
+      for (var i = 1; i < FONT_STEPS.length; i++) {
+        var current = Math.abs(parsed - FONT_STEPS[i]);
+        if (current < distance) {
+          closest = FONT_STEPS[i];
+          distance = current;
+        }
+      }
+      return closest;
     }
 
-    applyTheme(preferredTheme());
+    function currentFont() {
+      return normalizeFont(read(FONT_KEY));
+    }
 
-    document.addEventListener("DOMContentLoaded", function() {
-      var toggle = document.querySelector("[data-theme-toggle]");
-      applyTheme(preferredTheme());
-
-      if (toggle) {
-        toggle.addEventListener("click", function() {
-          var nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
-          saveTheme(nextTheme);
-          applyTheme(nextTheme);
-        });
+    function applyTheme(theme, persist) {
+      root.dataset.theme = theme;
+      root.style.colorScheme = theme;
+      if (persist) {
+        write(THEME_KEY, theme);
       }
+      syncControls();
+    }
 
-      var syncTheme = function() {
-        if (!storedTheme()) {
-          applyTheme(preferredTheme());
+    function applyFontScale(scale, persist) {
+      var value = normalizeFont(scale);
+      root.style.setProperty("--font-scale", String(value));
+      if (persist) {
+        write(FONT_KEY, String(value));
+      }
+      syncControls();
+    }
+
+    function syncControls() {
+      var theme = root.dataset.theme || preferredTheme();
+      var scale = currentFont();
+
+      document.querySelectorAll("[data-theme-set]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-theme-set") === theme ? "true" : "false");
+      });
+
+      document.querySelectorAll("[data-font-scale]").forEach(function (button) {
+        button.setAttribute("aria-pressed", parseFloat(button.getAttribute("data-font-scale")) === scale ? "true" : "false");
+      });
+
+      document.querySelectorAll("[data-theme-toggle]").forEach(function (toggle) {
+        var next = theme === "dark" ? "light" : "dark";
+        toggle.setAttribute("aria-label", "Switch to " + next + " mode");
+        toggle.setAttribute("title", "Switch to " + next + " mode");
+        toggle.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+      });
+
+      document.querySelectorAll("[data-theme-label]").forEach(function (label) {
+        label.textContent = theme === "dark" ? "Dark" : "Light";
+      });
+
+      document.querySelectorAll("[data-font-label]").forEach(function (label) {
+        label.textContent = Math.round(scale * 100) + "%";
+      });
+    }
+
+    /* Apply before first paint: this script is included in <head>. */
+    applyTheme(preferredTheme(), false);
+    applyFontScale(currentFont(), false);
+
+    /* Public API used by the reading-settings popover. */
+    window.readingPrefs = {
+      setTheme: function (theme) {
+        applyTheme(theme, true);
+      },
+      setFontScale: function (scale) {
+        applyFontScale(scale, true);
+      },
+      getTheme: function () {
+        return root.dataset.theme;
+      },
+      getFontScale: currentFont
+    };
+
+    document.addEventListener("DOMContentLoaded", function () {
+      syncControls();
+
+      document.addEventListener("click", function (event) {
+        var themeButton = event.target.closest("[data-theme-set]");
+        if (themeButton) {
+          applyTheme(themeButton.getAttribute("data-theme-set"), true);
+          return;
+        }
+
+        var fontButton = event.target.closest("[data-font-scale]");
+        if (fontButton) {
+          applyFontScale(fontButton.getAttribute("data-font-scale"), true);
+          return;
+        }
+
+        var toggle = event.target.closest("[data-theme-toggle]");
+        if (toggle) {
+          applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
+        }
+      });
+
+      var syncSystemTheme = function () {
+        if (!read(THEME_KEY)) {
+          applyTheme(preferredTheme(), false);
         }
       };
 
       if (media.addEventListener) {
-        media.addEventListener("change", syncTheme);
+        media.addEventListener("change", syncSystemTheme);
       } else if (media.addListener) {
-        media.addListener(syncTheme);
+        media.addListener(syncSystemTheme);
       }
     });
   })();
-
 </script>

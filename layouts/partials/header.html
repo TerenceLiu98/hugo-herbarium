@@ -1,4 +1,30 @@
-<a href="{{ "" | relURL }}" class="title">
-  <h2>{{ .Site.Title }}</h2>
-</a>
-<nav>{{- partial "nav.html" . -}}</nav>
+<aside class="site-sidebar" id="site-sidebar" data-sidebar aria-label="Site navigation">
+  <div class="site-sidebar__top">
+    <a class="site-brand" href="{{ "" | relURL }}">{{ .Site.Title }}</a>
+    <button class="icon-button sidebar-close" type="button" data-sidebar-close aria-label="Close navigation" title="Close navigation">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  </div>
+
+  {{- with .Site.Params.author }}
+  <p class="site-sidebar__meta">{{ . }}{{ with $.Site.Params.description }} · {{ . | plainify }}{{ end }}</p>
+  {{- end }}
+
+  <nav class="sidebar-section" aria-label="Main navigation">
+    <p class="sidebar-section__label">Navigation</p>
+    {{- partial "nav.html" . }}
+  </nav>
+
+  {{- if and .IsPage (in .TableOfContents "<li>") }}
+  <nav class="sidebar-section sidebar-section--toc" aria-label="On this page">
+    <p class="sidebar-section__label">Contents</p>
+    <div class="sidebar-toc">{{ .TableOfContents }}</div>
+  </nav>
+  {{- end }}
+
+  <div class="site-sidebar__footer">
+    <a href="{{ "index.xml" | absLangURL }}" title="RSS feed">RSS</a>
+    <span aria-hidden="true">·</span>
+    <span>{{ now.Format "2006" }}</span>
+  </div>
+</aside>

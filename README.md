@@ -1,6 +1,6 @@
-# cklau hugo theme
+# Herbarium (`cklau-hugo-theme`)
 
-Fork from [Hugo ʕ•ᴥ•ʔ Bear Blog](https://github.com/janraasch/hugo-bearblog)
+An archival editorial Hugo theme pairing classical serif typography, technical monospace metadata, olive green accents, a broadsheet landing page, a 3-column reading shell, and a live vernier caliper reading ruler. See [design-system.md](./design-system.md) for the full visual and interaction specification.
 
 ## Annotation shortcode
 
@@ -12,7 +12,7 @@ Use `annotation` for a short handwritten callout attached to inline content:
 
 - `note`: label text. Omit it to render a highlight without an arrow or label.
 - `direction`: arrow direction. One of `n`, `ne`, `e`, `se`, `s`, `sw`, `w`, or `nw`; defaults to `n`.
-- `color`: optional color. One of `amber`, `blue`, `green`, `red`, `purple`, or `rainbow`.
+- `color`: optional colour. One of `amber`, `blue`, `green`, `red`, `purple`, or `rainbow`.
 - `mark`: set to `false` to hide the target highlight while retaining the arrow and label.
 
 Annotations are visual enhancements. Do not use `note` as the only source of essential instructions, status, or validation information. On viewports up to 700px wide, labels are placed in the text flow and arrows are hidden to prevent overflow.
@@ -23,7 +23,7 @@ Annotations are visual enhancements. Do not use `note` as the only source of ess
 
 ### Added
 
-- Added a local, JavaScript-free `annotation` shortcode based on `neat-annotations`, with eight arrow directions, six colors, highlight-only mode, dark-theme support, and a mobile inline fallback.
+- Added a local, JavaScript-free `annotation` shortcode based on `neat-annotations`, with eight arrow directions, six colours, highlight-only mode, dark-theme support, and a mobile inline fallback.
 
 ## 2026-05-10
 
@@ -46,4 +46,4 @@ Annotations are visual enhancements. Do not use `note` as the only source of ess
 
 - The original theme does not include a manual theme switcher.
 - The original dark-mode support was only a commented-out CSS media query, while this version supports manual switching, saved user preference, and system preference fallback.
-- Theme colors are now centralized through CSS variables, making future palette changes easier and less error-prone.
+- Theme colours are now centralised through CSS variables, making future palette changes easier and less error-prone.

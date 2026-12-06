@@ -15,39 +15,70 @@
 {{- $tagNames := slice -}}
 {{- range .GetTerms "tags" -}}{{ $tagNames = $tagNames | append .LinkTitle }}{{- end -}}
 
-<article itemscope itemtype="https://schema.org/BlogPosting">
+<article class="post" itemscope itemtype="https://schema.org/BlogPosting">
   <meta itemprop="mainEntityOfPage" content="{{ .Permalink }}" />
-  <h1 itemprop="headline">{{ .Title }}</h1>
-  <p>
-    <i>
+
+  <header class="post-header">
+    <p class="post-meta">
+      <span>{{ .WordCount }} WORDS</span>
+      <span class="post-meta__sep" aria-hidden="true">·</span>
       <time datetime="{{ $isoPublished }}" itemprop="datePublished" pubdate>
         {{ .Date.Format $dateFormat }}
       </time>
       {{ if .Lastmod.After .Date }}
-      · <time datetime="{{ $isoModified }}" itemprop="dateModified">
+      <span class="post-meta__sep" aria-hidden="true">·</span>
+      <time datetime="{{ $isoModified }}" itemprop="dateModified">
         Updated {{ .Lastmod.Format $dateFormat }}
       </time>
       {{ else }}
       <meta itemprop="dateModified" content="{{ $isoModified }}" />
       {{ end }}
       {{ with .Site.Params.author }}
-      · <span itemprop="author" itemscope itemtype="https://schema.org/Person">
-          <span itemprop="name">{{ . }}</span>
-        </span>
+      <span class="post-meta__sep" aria-hidden="true">·</span>
+      <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+        <span itemprop="name">{{ . }}</span>
+      </span>
       {{ end }}
-    </i>
-  </p>
+    </p>
 
-  <div itemprop="articleBody">
+    <h1 class="post-title" itemprop="headline">{{ .Title }}</h1>
+
+    {{ with .Description }}
+    <p class="post-subtitle">{{ . }}</p>
+    {{ end }}
+
+    <div class="post-divider" aria-hidden="true">-----</div>
+  </header>
+
+  <div class="article-body prose" itemprop="articleBody">
     {{ .Content }}
   </div>
 
   {{ with .GetTerms "tags" }}
-  <div class="post-tags">
-    {{ range . }}
-    <a href="{{ .Permalink }}" class="post-tag" rel="tag">{{ .LinkTitle }}</a>
+  <footer class="post-footer">
+    <div class="post-tags">
+      {{ range . }}
+      <a href="{{ .Permalink }}" class="post-tag" rel="tag">{{ .LinkTitle }}</a>
+      {{ end }}
+    </div>
+  </footer>
+  {{ end }}
+
+  {{ if or .PrevInSection .NextInSection }}
+  <nav class="post-pagination" aria-label="Article navigation">
+    {{ with .NextInSection }}
+    <a class="post-pagination__link" href="{{ .RelPermalink }}">
+      <span class="post-pagination__label">&lt; Previous</span>
+      <span class="post-pagination__title">{{ .Title }}</span>
+    </a>
     {{ end }}
-  </div>
+    {{ with .PrevInSection }}
+    <a class="post-pagination__link post-pagination__link--next" href="{{ .RelPermalink }}">
+      <span class="post-pagination__label">Next &gt;</span>
+      <span class="post-pagination__title">{{ .Title }}</span>
+    </a>
+    {{ end }}
+  </nav>
   {{ end }}
 
   {{ partial "comments.html" . }}

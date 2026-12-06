@@ -1,3 +1,94 @@
 {{ define "main" }}
-{{ .Content }}
+{{- $dateFormat := default "02 Jan, 2006" .Site.Params.dateFormat -}}
+{{- $subtitle := or .Description .Site.Params.description -}}
+{{- $mainSections := .Site.Params.mainSections | default (slice "blog" "post" "posts") -}}
+{{- $recentPages := first 6 (where .Site.RegularPages "Section" "in" $mainSections) -}}
+
+<div class="broadsheet">
+  <!-- Top Broadsheet Masthead (Making Software inspired) -->
+  <header class="broadsheet-header">
+    <div class="broadsheet-header__left">
+      <a class="broadsheet-brand" href="{{ "" | relURL }}">{{ .Site.Title }}</a>
+    </div>
+    <div class="broadsheet-header__right">
+      {{ with $subtitle }}
+      <p class="broadsheet-tagline">{{ . }}</p>
+      {{ end }}
+      {{ with .Site.Params.author }}
+      <p class="broadsheet-byline">Written &amp; maintained by {{ . }}.</p>
+      {{ end }}
+      <nav class="broadsheet-nav" aria-label="Primary navigation">
+        {{ range .Site.Menus.main }}
+        <a href="{{ .URL }}">{{ .Name }}</a>
+        {{ end }}
+        <button class="broadsheet-theme-btn" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+          <span class="broadsheet-theme-btn__light">DARK</span>
+          <span class="broadsheet-theme-btn__dark">LIGHT</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="broadsheet-rule" aria-hidden="true"></div>
+
+  <!-- Asymmetric Editorial Broadsheet Grid -->
+  <div class="broadsheet-grid">
+    <!-- Left Column: Editorial Intro / About Prose with Drop Cap -->
+    <article class="broadsheet-intro prose">
+      {{ .Content }}
+    </article>
+
+    <!-- Right Column: Blueprint Directory Frame + Recent Writing Grid -->
+    <aside class="broadsheet-showcase">
+      <div class="broadsheet-frame">
+        <span class="broadsheet-frame__fig" aria-hidden="true">FIG.001</span>
+        <span class="broadsheet-frame__tag" aria-hidden="true">[ DIRECTORY · INDEX ]</span>
+
+        <div class="broadsheet-directory">
+          <div class="broadsheet-directory__head">
+            <span class="broadsheet-directory__kicker">CONTENTS &amp; SECTIONS</span>
+            <span class="broadsheet-directory__count">{{ len .Site.RegularPages }} PAGES</span>
+          </div>
+
+          <ol class="broadsheet-directory__list">
+            {{ range $idx, $item := .Site.Menus.main }}
+            <li>
+              <a class="broadsheet-directory__item" href="{{ $item.URL }}">
+                <span class="broadsheet-directory__num">{{ printf "%02d" (add $idx 1) }}</span>
+                <span class="broadsheet-directory__name">{{ $item.Name }}</span>
+                <span class="broadsheet-directory__arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+            {{ end }}
+          </ol>
+        </div>
+      </div>
+
+      {{ if and (ne .Site.Params.hideHomeRecent true) (gt (len $recentPages) 0) }}
+      <section class="broadsheet-recent" aria-label="Recent writing">
+        <div class="broadsheet-recent__head">
+          <span class="broadsheet-recent__kicker">RECENT WRITING</span>
+          {{- with (index $recentPages 0).CurrentSection -}}
+          <a class="broadsheet-recent__all" href="{{ .Permalink }}">ARCHIVE &rarr;</a>
+          {{- end -}}
+        </div>
+
+        <div class="broadsheet-recent__grid">
+          {{ range $recentPages }}
+          <a class="broadsheet-card" href="{{ .Permalink }}">
+            <time class="broadsheet-card__date" datetime='{{ .Date.Format "2006-01-02" }}'>
+              {{ .Date.Format $dateFormat }}
+            </time>
+            <h3 class="broadsheet-card__title">{{ .Title }}</h3>
+            {{ with .Description }}
+            <p class="broadsheet-card__desc">{{ . }}</p>
+            {{ end }}
+          </a>
+          {{ end }}
+        </div>
+      </section>
+      {{ end }}
+    </aside>
+  </div>
+</div>
 {{ end }}

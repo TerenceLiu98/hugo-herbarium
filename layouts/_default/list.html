@@ -1,36 +1,39 @@
 {{ define "main" }}
 <section class="list-page">
+  <header class="list-header">
+    <h1 class="list-title">{{ .Title }}</h1>
+    <p class="list-meta">
+      {{ len .Pages }} {{ if eq (len .Pages) 1 }}ENTRY{{ else }}ENTRIES{{ end }}
+      {{- if .Data.Singular }} · FILTERED{{ end }}
+    </p>
+  </header>
+
   {{ if .Data.Singular }}
-  <h3 style="margin-bottom:0">Filtering for "{{ .Title }}"</h3>
-  <small>
-    <a href="{{ "blog" | relURL }}">Remove filter</a>
-  </small>
+  <p class="list-filter">Filtering for "{{ .Title }}" · <a href="{{ "blog" | relURL }}">Remove filter</a></p>
   {{ end }}
-  <ul class="blog-posts">
+
+  <ul class="post-list">
     {{ range .Pages }}
-    <li>
-      <span>
-        <i>
-          <time datetime='{{ .Date.Format "2006-01-02" }}' pubdate>
-            {{ .Date.Format (default "02 Jan, 2006" .Site.Params.dateFormat) }}
-          </time>
-        </i>
-      </span>
-      <a href="{{ .Permalink }}">{{ .Title }}</a>
+    <li class="post-list__item">
+      <time class="post-list__date" datetime="{{ .Date.Format "2006-01-02" }}" pubdate>
+        {{ .Date.Format (default "02 Jan, 2006" .Site.Params.dateFormat) }}
+      </time>
+      <a class="post-list__title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{ with .Description }}<p class="post-list__summary">{{ . }}</p>{{ end }}
     </li>
     {{ else }}
-    <li>
-      No posts yet
-    </li>
+    <li class="post-list__empty">No posts yet.</li>
     {{ end }}
   </ul>
-  {{ if .Data.Singular }}
-  {{else}}
-    <div class="post-tags post-tags--cloud">
-      {{ range .Site.Taxonomies.tags }}
-      <a href="{{ .Page.Permalink }}" class="post-tag" rel="tag">{{ .Page.Title }} <span class="post-tag__count">{{ .Count }}</span></a>
-      {{ end }}
-    </div>
+
+  {{ if not .Data.Singular }}
+  {{ with .Site.Taxonomies.tags }}
+  <div class="post-tags post-tags--cloud">
+    {{ range . }}
+    <a href="{{ .Page.Permalink }}" class="post-tag" rel="tag">{{ .Page.Title }} <span class="post-tag__count">{{ .Count }}</span></a>
     {{ end }}
+  </div>
+  {{ end }}
+  {{ end }}
 </section>
 {{ end }}

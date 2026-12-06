@@ -1,0 +1,69 @@
+{{- $dateFormat := default "02 Jan, 2006" .Site.Params.dateFormat -}}
+<div class="utility-bar" data-utility-bar>
+  <div class="utility-bar__left">
+    <button class="icon-button utility-bar__menu" type="button" data-sidebar-toggle aria-expanded="false" aria-controls="site-sidebar" aria-label="Open navigation" title="Navigation">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+    </button>
+
+    {{- if .IsPage }}
+    <div class="utility-bar__pager" role="group" aria-label="Article navigation">
+      {{- with .NextInSection }}
+      <a class="utility-bar__nav" href="{{ .RelPermalink }}" title="Previous: {{ .Title }}" aria-label="Previous article: {{ .Title }}">&lt;</a>
+      {{- else }}
+      <span class="utility-bar__nav is-disabled" aria-hidden="true">&lt;</span>
+      {{- end }}
+      {{- with .PrevInSection }}
+      <a class="utility-bar__nav" href="{{ .RelPermalink }}" title="Next: {{ .Title }}" aria-label="Next article: {{ .Title }}">&gt;</a>
+      {{- else }}
+      <span class="utility-bar__nav is-disabled" aria-hidden="true">&gt;</span>
+      {{- end }}
+    </div>
+    {{- end }}
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ "" | relURL }}">~</a>
+      {{- with .CurrentSection }}
+      {{- if not $.IsHome }}
+      <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{- end }}
+      {{- end }}
+      {{- if .IsPage }}
+      <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+      <span class="breadcrumbs__current" aria-current="page">{{ .Title }}</span>
+      {{- end }}
+    </nav>
+  </div>
+
+  <div class="utility-bar__right">
+    <div class="reading-settings" data-reading-settings>
+      <button class="icon-button" type="button" data-settings-toggle aria-expanded="false" aria-controls="reading-settings-popover" aria-label="Reading settings" title="Reading settings">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M4 7h9M17 7h3M4 17h3M11 17h9M4 12h15" />
+          <circle cx="15" cy="7" r="2" />
+          <circle cx="9" cy="17" r="2" />
+        </svg>
+      </button>
+
+      <div class="reading-settings__popover" id="reading-settings-popover" data-settings-popover hidden>
+        <div class="reading-settings__group">
+          <span class="reading-settings__label">Font scale <span class="reading-settings__value" data-font-label>100%</span></span>
+          <div class="reading-settings__segmented" role="group" aria-label="Font scale">
+            <button type="button" data-font-scale="0.9" aria-pressed="false" title="Smaller text">A-</button>
+            <button type="button" data-font-scale="1" aria-pressed="true" title="Default text">A</button>
+            <button type="button" data-font-scale="1.1" aria-pressed="false" title="Larger text">A+</button>
+          </div>
+        </div>
+        <div class="reading-settings__group">
+          <span class="reading-settings__label">Theme <span class="reading-settings__value" data-theme-label>Light</span></span>
+          <div class="reading-settings__segmented" role="group" aria-label="Theme">
+            <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+            <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <span class="utility-progress" data-utility-progress aria-hidden="true"></span>
+</div>

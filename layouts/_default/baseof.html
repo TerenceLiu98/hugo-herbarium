@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ with .Language.Lang }}{{ . }}{{ else }}{{ with .Site.LanguageCode }}{{ . }}{{ else }}en{{ end }}{{ end }}">
+<html lang="{{ .Language.Lang | default "en" }}">
 
 <head>
   <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett" />
@@ -15,6 +15,10 @@
   {{ printf `<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
   {{ end -}}
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
   {{- partial "theme_toggle_script.html" . -}}
   {{- partial "style.html" . -}}
   {{- partial "annotation_style.html" . -}}
@@ -25,21 +29,42 @@
   {{- partial "custom_head.html" . -}}
 </head>
 
-<body>
-  <header>
-    {{- partial "header.html" . -}}
-  </header>
-  <main>
-    {{- block "main" . }}{{- end }}
-  </main>
-  <footer>
-    {{- partial "footer.html" . -}}
-  </footer>
+<body{{ if .IsHome }} class="is-home"{{ end }}>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  {{- if .IsHome -}}
+  <div class="landing-shell">
+    <main id="main-content" class="landing-main">
+      {{- block "main" . }}{{- end }}
+    </main>
+    <footer class="site-footer site-footer--landing">
+      {{- partial "footer.html" . -}}
+    </footer>
+  </div>
+  {{- else -}}
+  {{- partial "header.html" . -}}
+  <div class="sidebar-backdrop" data-sidebar-backdrop aria-hidden="true"></div>
+
+  <div class="site-workspace">
+    {{- partial "utility_bar.html" . -}}
+
+    <main id="main-content" class="paper-sheet">
+      {{- block "main" . }}{{- end }}
+    </main>
+
+    <footer class="site-footer">
+      {{- partial "footer.html" . -}}
+    </footer>
+  </div>
+
+  {{- partial "reading_ruler.html" . -}}
+  {{- end -}}
 
   <!-- A partial to be overwritten by the user.
   Simply place a custom_body.html into
   your local /layouts/partials-directory -->
   {{- partial "custom_body.html" . -}}
+  {{- partial "interactions_script.html" . -}}
 </body>
 
 </html>
