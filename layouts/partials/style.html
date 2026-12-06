@@ -7,8 +7,8 @@
   :root {
     color-scheme: light;
 
-    --font-serif: "ET Book", "EB Garamond", Palatino, "Palatino Linotype", Georgia, "GenYoMinTC", "Noto Serif SC", serif;
-    --font-mono: "Departure Mono", "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --font-serif: "ET Book", Palatino, "Palatino Linotype", "Palatino LT STD", "Book Antiqua", Georgia, "GenYoMinTC", "Noto Serif SC", serif;
+    --font-mono: "Departure Mono", "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "GenYoMinTC", "Noto Serif SC", monospace;
     --font-scale: 1;
 
     --sidebar-width: 240px;
@@ -231,11 +231,11 @@
   .site-brand {
     display: block;
     color: var(--theme-accent);
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 1.4;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0.04em;
   }
 
   .site-brand:hover {
@@ -2087,14 +2087,13 @@
   }
 
   .broadsheet-brand {
-    font-family: var(--font-mono);
-    font-size: clamp(1.9rem, 4.2vw, 3.25rem);
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4.4vw, 3.4rem);
     font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    letter-spacing: 0.04em;
     color: var(--theme-accent);
     text-decoration: none;
-    line-height: 1.05;
+    line-height: 1.1;
   }
 
   .broadsheet-brand:hover {
